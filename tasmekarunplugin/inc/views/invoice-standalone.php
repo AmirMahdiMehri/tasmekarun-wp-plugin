@@ -11,6 +11,9 @@ $site = $on ? ( ! empty( $brand['site'] ) ? $brand['site'] : '' ) : ( isset( $me
 $logo = $on ? ( ! empty( $brand['logo'] ) ? $brand['logo'] : '' ) : ( isset( $meta['logo'] ) ? $meta['logo'] : '' );
 $phone = $on ? ( ! empty( $brand['phone'] ) ? $brand['phone'] : '' ) : ( isset( $meta['phone'] ) ? $meta['phone'] : '' );
 $phone_show = $on ? ( $phone ? tk_pretty_phone( $phone ) : '' ) : ( function_exists( 'tk_phones_str' ) ? tk_phones_str( 'invoice' ) : tk_pretty_phone( $phone ) );
+$tk_set2 = get_option( 'tk_settings', array() );
+$store_addr = is_array( $tk_set2 ) && isset( $tk_set2['store_address'] ) ? trim( (string) $tk_set2['store_address'] ) : '';
+$addr_show = $on ? ( isset( $brand['addr'] ) ? trim( (string) $brand['addr'] ) : '' ) : $store_addr;
 $buyer      = isset( $brand['buyer'] ) ? (string) $brand['buyer'] : '';
 $buyerphone = isset( $brand['buyerphone'] ) ? (string) $brand['buyerphone'] : '';
 $buyeraddr  = isset( $brand['buyeraddr'] ) ? (string) $brand['buyeraddr'] : '';
@@ -73,7 +76,7 @@ td.start{text-align:right}
 .tval{font-weight:700;font-size:15px}
 .signature{margin-top:72px;font-size:14px}
 /* فوتر چسبیده به انتهای مطلق صفحه */
-.footer{position:absolute;bottom:0;left:0;right:0;background:#e2e2e2;height:42px;
+.footer{position:absolute;bottom:0;left:0;right:0;background:#e8e8e8;height:42px;
 display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 .footer .design{display:flex;align-items:center;gap:9px;color:#8f8f8f;font-size:12px}
 .footer .design svg{width:22px;height:22px}
@@ -163,12 +166,7 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
   <div class="footer">
     <div class="design">
       <span><?php echo esc_html( $phone_show ? 'تماس: ' . $phone_show : '' ); ?></span>
-      <span class="name"><?php echo esc_html( $store ); ?></span>
-      <svg viewBox="0 0 48 48">
-        <circle cx="24" cy="28" r="11" fill="none" stroke="#4d82e1" stroke-width="5"/>
-        <circle cx="24" cy="11" r="4" fill="#4d82e1"/>
-        <path d="M6 28a18 18 0 0 0 36 0" fill="none" stroke="#aec6f2" stroke-width="3" stroke-dasharray="3 3"/>
-      </svg>
+      <span><?php echo esc_html( $addr_show ? 'آدرس: ' . $addr_show : '' ); ?></span>
     </div>
     <div class="url"><?php echo esc_html( $site ); ?></div>
   </div>
