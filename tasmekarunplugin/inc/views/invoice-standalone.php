@@ -3,19 +3,29 @@ defined( 'ABSPATH' ) || exit;
 $raw  = (string) get_query_var( 'tk_inv' );
 $data = json_decode( base64_decode( strtr( $raw, '-_', '+/' ) ), true );
 if ( ! is_array( $data ) ) { status_header( 404 ); echo '<!doctype html><html dir="rtl"><body style="font-family:sans-serif;text-align:center;padding:60px">فاکتور نامعتبر است.</body></html>'; exit; }
-$brand = isset( $data['custom'] ) ? (array) $data['custom'] : array();
-$on    = ! empty( $brand['on'] );
-$meta  = isset( $data['meta'] ) ? (array) $data['meta'] : array();
+$brand = isset( $data['custom'] ) ? $data['custom'] : array();
+$on = ! empty( $brand['on'] );
+$meta = isset( $data['meta'] ) ? $data['meta'] : array();
 $store = $on ? ( ! empty( $brand['seller'] ) ? $brand['seller'] : 'فروشنده' ) : 'تسمه کارون';
-$site  = $on ? ( ! empty( $brand['site'] ) ? $brand['site'] : '' ) : ( isset( $meta['site'] ) ? $meta['site'] : 'tasmekarun.ir' );
-$logo  = $on ? ( ! empty( $brand['logo'] ) ? $brand['logo'] : '' ) : ( isset( $meta['logo'] ) ? $meta['logo'] : '' );
+$site = $on ? ( ! empty( $brand['site'] ) ? $brand['site'] : '' ) : ( isset( $meta['site'] ) ? $meta['site'] : 'tasmekarun.ir' );
+$logo = $on ? ( ! empty( $brand['logo'] ) ? $brand['logo'] : '' ) : ( isset( $meta['logo'] ) ? $meta['logo'] : '' );
 $phone = $on ? ( ! empty( $brand['phone'] ) ? $brand['phone'] : '' ) : ( isset( $meta['phone'] ) ? $meta['phone'] : '' );
 $buyer      = isset( $brand['buyer'] ) ? (string) $brand['buyer'] : '';
 $buyerphone = isset( $brand['buyerphone'] ) ? (string) $brand['buyerphone'] : '';
 $buyeraddr  = isset( $brand['buyeraddr'] ) ? (string) $brand['buyeraddr'] : '';
-$date  = ! empty( $brand['date'] ) ? $brand['date'] : ( function_exists( 'tk_jalali_str' ) ? tk_jalali_str() : '' );
 $t     = isset( $data['totals'] ) ? (array) $data['totals'] : array( 'total' => 0, 'disc' => 0, 'payable' => 0, 'pct' => 0 );
 $rows  = isset( $data['rows'] ) ? (array) $data['rows'] : array();
+/* ---------- اعداد فارسی، دقیقاً مثل نمونه ---------- */
+function tk_fa_digits( $s ) {
+	return str_replace( array( '0','1','2','3','4','5','6','7','8','9' ), array( '۰','۱','۲','۳','۴','۵','۶','۷','۸','۹' ), (string) $s );
+}
+function tk_fa_num( $n ) {
+	return tk_fa_digits( number_format( (float) $n ) );
+}
+$date_src = ! empty( $brand['date'] ) ? (string) $brand['date'] : ( function_exists( 'tk_jalali_str' ) ? tk_jalali_str() : '' );
+$dp = explode( '/', $date_src );
+$date = ( 3 === count( $dp ) ) ? $dp[0] . '/' . str_pad( $dp[1], 2, '0', STR_PAD_LEFT ) . '/' . str_pad( $dp[2], 2, '0', STR_PAD_LEFT ) : $date_src;
+$date = tk_fa_digits( $date );
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -27,7 +37,7 @@ $rows  = isset( $data['rows'] ) ? (array) $data['rows'] : array();
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#e9e9e9;color:#1a1a1a}
-.tk-bar{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #ddd}
+.tk-bar{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #ddd;font-family:'Vazirmatn',Tahoma,sans-serif}
 .tk-bar button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px}
 .tk-bar button.on{background:#edf0f8;border-color:#91a5c0}
 .bar-left,.bar-right{display:flex;gap:6px}
@@ -39,6 +49,7 @@ padding:40px 38px 50px;box-shadow:0 1px 5px rgba(0,0,0,.3);position:relative}
 .header{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px}
 .logo{text-align:center;width:70px}
 .logo svg{width:57px;height:57px;display:block;margin:0 auto 2px}
+.logo img{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px}
 .logo .name{font-size:15px;font-weight:700;color:#91a5c0}
 .factor-info{margin-left:126px;font-size:13px;line-height:28px}
 .parties{display:flex;justify-content:space-between;margin-top:62px;font-size:13px}
@@ -80,7 +91,7 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 
   <div class="header">
     <div class="logo">
-      <?php if ( $logo ) { echo '<img src="' . esc_url( $logo ) . '" alt="" style="width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px">'; } else { ?>
+      <?php if ( $logo ) { echo '<img src="' . esc_url( $logo ) . '" alt="">'; } elseif ( ! $on ) { ?>
       <svg viewBox="0 0 48 48">
         <circle cx="24" cy="28" r="11" fill="none" stroke="#91a5c0" stroke-width="5"/>
         <circle cx="24" cy="11" r="4" fill="#91a5c0"/>
@@ -119,11 +130,11 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
       <tbody>
         <?php $i = 0; foreach ( $rows as $r ) : $i++; ?>
         <tr>
-          <td><?php echo (int) $i; ?></td><td><?php echo esc_html( $r['sku'] ); ?></td><td><?php echo esc_html( $r['brand'] ? 'تسمه برند ' . $r['brand'] : $r['sku'] ); ?></td>
-          <td class="start"><span class="num"><?php echo esc_html( number_format_i18n( $r['qty'] ) ); ?></span> <span class="unit">عدد</span></td>
-          <td class="start"><span class="num"><?php echo esc_html( number_format_i18n( $r['unit'] ) ); ?></span> <span class="unit">ریال</span></td>
-          <td><?php echo $r['disc'] > 0 ? esc_html( number_format_i18n( $r['disc'] ) . '٪' ) : '۰'; ?></td><td>۰</td>
-          <td class="start"><span class="num"><?php echo esc_html( number_format_i18n( $r['net'] ) ); ?></span> <span class="unit">ریال</span></td>
+          <td><?php echo tk_fa_digits( $i ); ?></td><td><?php echo esc_html( $r['sku'] ); ?></td><td><?php echo esc_html( $r['brand'] ? 'تسمه برند ' . $r['brand'] : $r['sku'] ); ?></td>
+          <td class="start"><span class="num"><?php echo tk_fa_num( $r['qty'] ); ?></span> <span class="unit">عدد</span></td>
+          <td class="start"><span class="num"><?php echo tk_fa_num( $r['unit'] ); ?></span> <span class="unit">ریال</span></td>
+          <td><?php echo $r['disc'] > 0 ? tk_fa_num( $r['disc'] ) . '٪' : '۰'; ?></td><td>۰</td>
+          <td class="start"><span class="num"><?php echo tk_fa_num( $r['net'] ); ?></span> <span class="unit">ریال</span></td>
         </tr>
         <?php endforeach; ?>
       </tbody>
@@ -133,17 +144,17 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
   <div class="totals">
     <div class="trow border">
       <b>مبلغ کل</b>
-      <span class="tval"><?php echo esc_html( number_format_i18n( $t['total'] ) ); ?> <span class="unit">ریال</span></span>
+      <span class="tval"><?php echo tk_fa_num( $t['total'] ); ?> <span class="unit">ریال</span></span>
     </div>
     <?php if ( $t['disc'] > 0 ) : ?>
     <div class="trow border">
       <b>تخفیف</b>
-      <span class="tval">−<?php echo esc_html( number_format_i18n( $t['disc'] ) ); ?> <span class="unit">ریال</span></span>
+      <span class="tval">−<?php echo tk_fa_num( $t['disc'] ); ?> <span class="unit">ریال</span></span>
     </div>
     <?php endif; ?>
     <div class="trow">
       <b>مجموع</b>
-      <span class="tval"><?php echo esc_html( number_format_i18n( $t['payable'] ) ); ?> <span class="unit">ریال</span></span>
+      <span class="tval"><?php echo tk_fa_num( $t['payable'] ); ?> <span class="unit">ریال</span></span>
     </div>
   </div>
 
@@ -193,5 +204,4 @@ if ( navigator.share ) navigator.share({title:document.title,url:u}).catch(funct
 });
 })();
 </script>
-</body>
-</html>
+</body></html>
