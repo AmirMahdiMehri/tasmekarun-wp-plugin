@@ -53,6 +53,12 @@ function tk_theme_secondary_color() {
 	$cache = $best ? $best : '#cfd8dc';
 	return $cache;
 }
+/* ---------- رنگ نهایی کلیدها: override دستی ← رنگ اصلی ---------- */
+function tk_toggle_color() {
+	$set = get_option( 'tk_settings', array() );
+	if ( is_array( $set ) && ! empty( $set['tk_toggle_color'] ) ) { return trim( $set['tk_toggle_color'] ); }
+	return tk_theme_primary_color();
+}
 /* ---------- تزریق رنگ: روشن = اصلی | خاموش = ثانویه ---------- */
 add_action( 'admin_head', 'tk_admin_toggle_color' );
 function tk_admin_toggle_color() {

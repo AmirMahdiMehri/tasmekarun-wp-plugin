@@ -279,14 +279,15 @@ function tk_page_settings() {
 <strong>تومان</strong> <small>(روشن = تومان | خاموش = ریال — فقط روی کارت/صفحهٔ کالاها؛ محاسبه‌گر/پیش‌فاکتور کلید خودشان را دارند)</small><br><br>
 <small>رنگ اصلی قالب (تشخیص خودکار برای کلیدها):</small>
 <span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:<?php echo esc_attr( tk_toggle_color() ); ?>;vertical-align:middle"></span>
-<code dir="ltr"><?php echo esc_html( tk_theme_primary_color( $dk ) ); ?></code> <small>کلید: <code dir="ltr"><?php echo esc_html( $dk ); ?></code></small>
+<code dir="ltr"><?php echo esc_html( tk_theme_primary_color() ); ?></code>
 </td></tr>
 <tr><th>رنگ کلیدها (اختیاری)</th><td><input type="text" name="tk_toggle_color" dir="ltr" style="width:160px" value="<?php echo esc_attr( isset( $set['tk_toggle_color'] ) ? $set['tk_toggle_color'] : '' ); ?>" placeholder="خالی = خودکار از قالب"> <small>اگر تشخیص خودکار اشتباه بود، یک‌بار این‌جا رنگ بگذار؛ برای همیشه می‌مونه.</small>
 </td></tr>
 	<tr><th>قالب عنوان محصول</th><td><input type="text" name="tpl_title" value="<?php echo esc_attr( $set['tpl_title'] ); ?>" style="width:450px" dir="ltr"></td></tr>
 	<tr><th>قالب توضیح محصول</th><td><textarea name="tpl_desc" rows="3" style="width:450px" dir="ltr"><?php echo esc_textarea( $set['tpl_desc'] ); ?></textarea><p class="description">جای‌نماها: {sku} {brand} {section} {size}</p></td></tr>
 	</table>
-	<button name="tk_save_settings" value="1" class="button button-primary">ذخیره تنظیمات</button>
+	<p style="height:60px"></p>
+<p class="tk-sticky-save"><button name="tk_save_settings" value="1" class="button button-primary">ذخیره تنظیمات ✔</button></p>
 	</form></div>
 	<?php
 }
