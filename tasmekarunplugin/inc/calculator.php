@@ -174,7 +174,7 @@ function tk_calc_js_core() {
 			var unit = unitFor(p.section, p, coef);
 			if ( unit === null ) return { ok:false, msg:'فرمول این سری تعریف نشده؛ تماس بگیرید' };
 			var q = parseInt(qty,10) || 1;
-			return { ok:true, sku:skuOf(p.section,p), brand:sb.b.name_fa, coef:coef, unit:unit, qty:q, total:unit*q };
+			return { ok:true, sku:skuOf(p.section,p), brand:sb.b.name_fa, brand_en:sb.b.name_en||'', coef:coef, unit:unit, qty:q, total:unit*q };
 		}
 		function attachBrandSuggest(inp){
 			var box=null,items=[],hi=-1;
@@ -338,8 +338,8 @@ $meta = wp_json_encode( array(
 
 		function computeRow(r){
 			var base;
-			if ( r.kind === 'misc' ){ var p=+r.price||0,q=+r.qty||1; base={ok:true,sku:r.name||'—',brand:r.brand||'',coef:null,unit:p,qty:q,sec:null,size:Infinity}; }
-			else if ( r.kind === 'custom' ){ var pp=E.parseSku(r.model); if(!pp) return {ok:false,msg:'مدل نامشخص'}; var u=E.unitFor(pp.section,pp,+r.coef||0); if(u===null) return {ok:false,msg:'فرمول نامشخص'}; base={ok:true,sku:E.skuOf(pp.section,pp),brand:r.brand||'دلخواه',coef:+r.coef||0,unit:u,qty:+r.qty||1,sec:pp.section,size:pp.size}; }
+			if ( r.kind === 'misc' ){ var p=+r.price||0,q=+r.qty||1; base={ok:true,sku:r.name||'—',brand:r.brand||'',brand_en:'',coef:null,unit:p,qty:q,sec:null,size:Infinity}; }
+			else if ( r.kind === 'custom' ){ var pp=E.parseSku(r.model); if(!pp) return {ok:false,msg:'مدل نامشخص'}; var u=E.unitFor(pp.section,pp,+r.coef||0); if(u===null) return {ok:false,msg:'فرمول نامشخص'}; base={ok:true,sku:E.skuOf(pp.section,pp),brand:r.brand||'دلخواه',brand_en:'',coef:+r.coef||0,unit:u,qty:+r.qty||1,sec:pp.section,size:pp.size}; }
 			else {
 				var p2=E.parseSku(r.model); if(!p2) return {ok:false,msg:'مدل نامشخص'};
 				var sb2=E.splitBrand(r.brand||defBrand.value);
@@ -348,7 +348,7 @@ $meta = wp_json_encode( array(
 				if(coef2==null) return {ok:false,msg:'ضریب تعریف نشده؛ با ✎ ضریب بگذارید'};
 				var unit2=E.unitFor(p2.section,p2,coef2);
 				if(unit2===null) return {ok:false,msg:'فرمول نامشخص'};
-				base={ok:true,sku:E.skuOf(p2.section,p2),brand:sb2?sb2.b.name_fa:(r.brand||''),coef:coef2,unit:unit2,qty:+r.qty||1,sec:p2.section,size:p2.size};
+				base={ok:true,sku:E.skuOf(p2.section,p2),brand:sb2?sb2.b.name_fa:(r.brand||''),brand_en:sb2?(sb2.b.name_en||''):'',coef:coef2,unit:unit2,qty:+r.qty||1,sec:p2.section,size:p2.size};
 			}
 			var gross = base.unit * base.qty;
 			var eff = ( r.disc != null && r.disc !== '' ) ? Math.min(100,Math.max(0,+r.disc)) : state.disc;
@@ -470,7 +470,7 @@ if(m && ok.indexOf(m[1].toLowerCase())===-1){ w.textContent='فرمت .'+m[1]+' 
 		$('tk-pf-view').addEventListener('click',function(){
 			var t=totals();
 			var payload={ invNo: (state.custom.invno) || state.invNo || ('TK-'+Date.now().toString().slice(-6)), totals:t, custom:state.custom, meta:META,
-				rows: state.rows.map(function(r){ var cr=computeRow(r); return { sku:cr.sku||'—', brand:cr.brand||'', coef:cr.coef!=null?cr.coef:null, unit:cr.unit||0, qty:cr.qty, disc:cr.effDisc||0, net:cr.net||0 }; }) };
+				rows: state.rows.map(function(r){ var cr=computeRow(r); return { sku:cr.sku||'—', brand:cr.brand||'', brand_en:cr.brand_en||'', coef:cr.coef!=null?cr.coef:null, unit:cr.unit||0, qty:cr.qty, disc:cr.effDisc||0, net:cr.net||0 }; }) };
 			state.invNo=payload.invNo;
 			var enc=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_');
 			window.open(location.origin+'/?tk_inv='+enc,'tkinv','width=1050,height=780');

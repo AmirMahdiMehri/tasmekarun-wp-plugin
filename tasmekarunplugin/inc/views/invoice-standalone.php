@@ -18,7 +18,12 @@ $buyer      = isset( $brand['buyer'] ) ? (string) $brand['buyer'] : '';
 $buyerphone = isset( $brand['buyerphone'] ) ? (string) $brand['buyerphone'] : '';
 $buyeraddr  = isset( $brand['buyeraddr'] ) ? (string) $brand['buyeraddr'] : '';
 $t     = isset( $data['totals'] ) ? (array) $data['totals'] : array( 'total' => 0, 'disc' => 0, 'payable' => 0, 'pct' => 0 );
-$rows  = isset( $data['rows'] ) ? (array) $data['rows'] : array();
+$disc_vals = array();
+foreach ( $rows as $r ) { $disc_vals[] = (float) ( isset( $r['disc'] ) ? $r['disc'] : 0 ); }
+$has_any_disc = false; foreach ( $disc_vals as $dv ) { if ( $dv > 0 ) { $has_any_disc = true; break; } }
+$all_same_disc = ( count( array_unique( $disc_vals ) ) <= 1 );
+$show_disc_col = $has_any_disc && ! $all_same_disc;
+$uniform_rate = ( $has_any_disc && $all_same_disc ) ? max( $disc_vals ) : null;
 /* ---------- اعداد فارسی، دقیقاً مثل نمونه ---------- */
 function tk_fa_digits( $s ) {
 	return str_replace( array( '0','1','2','3','4','5','6','7','8','9' ), array( '۰','۱','۲','۳','۴','۵','۶','۷','۸','۹' ), (string) $s );
@@ -119,25 +124,26 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
     <table>
       <thead>
         <tr>
-          <th style="width:4%">#</th>
-          <th style="width:7%">کد کالا</th>
-          <th style="width:19%">کالا/خدمات</th>
-          <th style="width:14%">مقدار/واحد</th>
-          <th style="width:18%">مبلغ واحد</th>
-          <th style="width:12%">تخفیف</th>
-          <th style="width:11%">مالیات</th>
-          <th style="width:15%">مبلغ کل</th>
-        </tr>
+<th style="width:4%">#</th>
+<th style="width:<?php echo $show_disc_col ? '30' : '36'; ?>%">شرح اقلام</th>
+<th style="width:10%">تعداد</th>
+<th style="width:10%">ضریب</th>
+<th style="width:<?php echo $show_disc_col ? '18' : '20'; ?>%">مبلغ واحد</th>
+<?php if ( $show_disc_col ) : ?><th style="width:10%">تخفیف</th><?php endif; ?>
+<th style="width:<?php echo $show_disc_col ? '18' : '20'; ?>%">مبلغ کل</th>
+</tr>
       </thead>
       <tbody>
         <?php $i = 0; foreach ( $rows as $r ) : $i++; ?>
         <tr>
-          <td><?php echo tk_fa_digits( $i ); ?></td><td><?php echo esc_html( $r['sku'] ); ?></td><td><?php echo esc_html( $r['brand'] ? 'تسمه برند ' . $r['brand'] : $r['sku'] ); ?></td>
-          <td class="start"><span class="num"><?php echo tk_fa_num( $r['qty'] ); ?></span> <span class="unit">عدد</span></td>
-          <td class="start"><span class="num"><?php echo tk_fa_num( $r['unit'] ); ?></span> <span class="unit">ریال</span></td>
-          <td><?php echo $r['disc'] > 0 ? tk_fa_num( $r['disc'] ) . '٪' : '۰'; ?></td><td>۰</td>
-          <td class="start"><span class="num"><?php echo tk_fa_num( $r['net'] ); ?></span> <span class="unit">ریال</span></td>
-        </tr>
+<td><?php echo tk_fa_digits( $i ); ?></td>
+<td><?php echo esc_html( trim( $r['sku'] . ' ' . ( ( isset( $r['brand_en'] ) && $r['brand_en'] ) ? $r['brand_en'] : ( $r['brand'] ? $r['brand'] : '' ) ) ) ); ?></td>
+<td class="start"><span class="num"><?php echo tk_fa_num( $r['qty'] ); ?></span></td>
+<td class="start"><span class="num"><?php echo ( isset( $r['coef'] ) && null !== $r['coef'] ) ? tk_fa_num( $r['coef'] ) : '—'; ?></span></td>
+<td class="start"><span class="num"><?php echo tk_fa_num( $r['unit'] ); ?></span> <span class="unit">ریال</span></td>
+<?php if ( $show_disc_col ) : ?><td><?php echo $r['disc'] > 0 ? tk_fa_num( $r['disc'] ) . '٪' : '۰'; ?></td><?php endif; ?>
+<td class="start"><span class="num"><?php echo tk_fa_num( $r['net'] ); ?></span> <span class="unit">ریال</span></td>
+</tr>
         <?php endforeach; ?>
       </tbody>
     </table>
@@ -150,7 +156,7 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
     </div>
     <?php if ( $t['disc'] > 0 ) : ?>
     <div class="trow border">
-      <b>تخفیف</b>
+      <b>تخفیف<?php echo $uniform_rate ? ' (' . tk_fa_num( $uniform_rate ) . '٪)' : ''; ?></b>
       <span class="tval">−<?php echo tk_fa_num( $t['disc'] ); ?> <span class="unit">ریال</span></span>
     </div>
     <?php endif; ?>
