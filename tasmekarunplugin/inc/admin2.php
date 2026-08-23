@@ -265,6 +265,7 @@ wp_enqueue_media();
 	if ( $_SERVER['REQUEST_METHOD'] === 'POST' && tk_ok() && isset( $_POST['tk_save_settings'] ) ) {
 		update_option( 'tk_settings', array(
 			'phone'     => sanitize_text_field( $_POST['phone'] ),
+			'store_address' => sanitize_textarea_field( isset( $_POST['store_address'] ) ? $_POST['store_address'] : '' ),
 			'tk_logo_url' => sanitize_text_field( $_POST['tk_logo_url'] ),
 			'store_address' => sanitize_text_field( isset( $_POST['store_address'] ) ? $_POST['store_address'] : '' ),
 			'currency'  => sanitize_text_field( $_POST['currency'] ),
@@ -350,6 +351,7 @@ clr.addEventListener('click',function(){ inp.value=''; prev.innerHTML=''; });
 <tr><th>رنگ کلیدها (اختیاری)</th><td><input type="text" name="tk_toggle_color" dir="ltr" style="width:160px" value="<?php echo esc_attr( isset( $set['tk_toggle_color'] ) ? $set['tk_toggle_color'] : '' ); ?>" placeholder="خالی = خودکار از قالب"> <small>اگر تشخیص خودکار اشتباه بود، یک‌بار این‌جا رنگ بگذار؛ برای همیشه می‌مونه.</small>
 </td></tr>
 	<tr><th>قالب عنوان محصول</th><td><input type="text" name="tpl_title" value="<?php echo esc_attr( $set['tpl_title'] ); ?>" style="width:450px" dir="ltr"></td></tr>
+	<tr><th>آدرس فروشگاه (نمایش در فوتر فاکتور)</th><td><textarea name="store_address" rows="2" style="width:450px" dir="rtl"><?php echo esc_textarea( isset( $set['store_address'] ) ? $set['store_address'] : '' ); ?></textarea><p class="description">این آدرس وقتی فاکتور شخصی‌سازی نشده باشد، وسط نوار پایین فاکتور نمایش داده می‌شود.</p></td></tr>
 	<tr><th>قالب توضیح محصول</th><td><textarea name="tpl_desc" rows="3" style="width:450px" dir="ltr"><?php echo esc_textarea( $set['tpl_desc'] ); ?></textarea><p class="description">جای‌نماها: {sku} {brand} {section} {size}</p></td></tr>
 	</table>
 	<p style="height:60px"></p>

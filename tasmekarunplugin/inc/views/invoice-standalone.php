@@ -76,12 +76,11 @@ td.start{text-align:right}
 .tval{font-weight:700;font-size:15px}
 .signature{margin-top:72px;font-size:14px}
 /* فوتر چسبیده به انتهای مطلق صفحه */
-.footer{position:absolute;bottom:0;left:0;right:0;background:#e8e8e8;height:42px;
-display:flex;align-items:center;justify-content:space-between;padding:0 18px}
-.footer .design{display:flex;align-items:center;gap:9px;color:#8f8f8f;font-size:12px}
-.footer .design svg{width:22px;height:22px}
-.footer .design .name{color:#4d82e1;font-weight:700;font-size:15px}
-.footer .url{color:#9b9b9b;font-size:12px;direction:ltr}
+.footer{position:absolute;bottom:0;left:0;right:0;background:#e8e8e8;min-height:42px;
+display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:6px 18px}
+.footer .design{display:flex;align-items:center;gap:9px;color:#8f8f8f;font-size:12px;justify-self:start}
+.footer .addr{justify-self:center;text-align:center;font-size:11px;color:#8f8f8f}
+.footer .url{color:#9b9b9b;font-size:12px;direction:ltr;justify-self:end}
 </style>
 </head>
 <body>
@@ -111,7 +110,7 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
   </div>
 
   <div class="parties">
-    <div><b>شخص/شرکت:</b> <?php echo esc_html( $store ); ?></div>
+    <div><b>شخص/شرکت:</b> <?php echo esc_html( $buyer !== '' ? $buyer : '—' ); ?></div>
     <div class="left"><b>همراه:</b> <?php echo esc_html( $buyerphone ? tk_pretty_phone( $buyerphone ) : '' ); ?></div>
   </div>
   <div class="hamrah"><b>آدرس:</b> <?php echo esc_html( $buyeraddr ); ?></div>
@@ -164,12 +163,10 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
   <div class="signature">محل امضا خریدار</div>
 
   <div class="footer">
-    <div class="design">
-      <span><?php echo esc_html( $phone_show ? 'تماس: ' . $phone_show : '' ); ?></span>
-      <span><?php echo esc_html( $addr_show ? 'آدرس: ' . $addr_show : '' ); ?></span>
-    </div>
-    <div class="url"><?php echo esc_html( $site ); ?></div>
-  </div>
+<div class="design"><span><?php echo esc_html( $phone_show ? 'تماس: ' . $phone_show : '' ); ?></span></div>
+<div class="addr"><?php echo esc_html( $addr_show ? 'آدرس: ' . $addr_show : '' ); ?></div>
+<div class="url"><?php echo esc_html( $site ); ?></div>
+</div>
 
 </div>
 <script>
