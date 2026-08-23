@@ -10,6 +10,7 @@ $store = $on ? ( ! empty( $brand['seller'] ) ? $brand['seller'] : 'فروشند�
 $site = $on ? ( ! empty( $brand['site'] ) ? $brand['site'] : '' ) : ( isset( $meta['site'] ) ? $meta['site'] : 'tasmekarun.ir' );
 $logo = $on ? ( ! empty( $brand['logo'] ) ? $brand['logo'] : '' ) : ( isset( $meta['logo'] ) ? $meta['logo'] : '' );
 $phone = $on ? ( ! empty( $brand['phone'] ) ? $brand['phone'] : '' ) : ( isset( $meta['phone'] ) ? $meta['phone'] : '' );
+$phone_show = $on ? ( $phone ? tk_pretty_phone( $phone ) : '' ) : ( function_exists( 'tk_phones_str' ) ? tk_phones_str( 'invoice' ) : tk_pretty_phone( $phone ) );
 $buyer      = isset( $brand['buyer'] ) ? (string) $brand['buyer'] : '';
 $buyerphone = isset( $brand['buyerphone'] ) ? (string) $brand['buyerphone'] : '';
 $buyeraddr  = isset( $brand['buyeraddr'] ) ? (string) $brand['buyeraddr'] : '';
@@ -108,7 +109,7 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 
   <div class="parties">
     <div><b>شخص/شرکت:</b> <?php echo esc_html( $store ); ?></div>
-    <div class="left"><b>همراه:</b> <?php echo esc_html( $buyerphone ); ?></div>
+    <div class="left"><b>همراه:</b> <?php echo esc_html( $buyerphone ? tk_pretty_phone( $buyerphone ) : '' ); ?></div>
   </div>
   <div class="hamrah"><b>آدرس:</b> <?php echo esc_html( $buyeraddr ); ?></div>
 
@@ -161,7 +162,7 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 
   <div class="footer">
     <div class="design">
-      <span><?php echo esc_html( $phone ? 'تماس: ' . $phone : '' ); ?></span>
+      <span><?php echo esc_html( $phone_show ? 'تماس: ' . $phone_show : '' ); ?></span>
       <span class="name"><?php echo esc_html( $store ); ?></span>
       <svg viewBox="0 0 48 48">
         <circle cx="24" cy="28" r="11" fill="none" stroke="#4d82e1" stroke-width="5"/>

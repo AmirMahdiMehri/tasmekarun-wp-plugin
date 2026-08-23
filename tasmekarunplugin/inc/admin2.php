@@ -247,8 +247,21 @@ function tk_page_sections() {
 }
 
 /* ================= تنظیمات ================= */
+function tk_sanitize_extra_phones() {
+	$out = array();
+	if ( ! isset( $_POST['extra_phones'] ) || ! is_array( $_POST['extra_phones'] ) ) { return $out; }
+	foreach ( $_POST['extra_phones'] as $ep ) {
+		$num = sanitize_text_field( isset( $ep['num'] ) ? $ep['num'] : '' );
+		if ( '' === trim( $num ) ) { continue; }
+		$sc = isset( $ep['scope'] ) ? $ep['scope'] : 'all';
+		if ( ! in_array( $sc, array( 'all', 'shop', 'invoice' ), true ) ) { $sc = 'all'; }
+		$out[] = array( 'num' => $num, 'scope' => $sc );
+	}
+	return $out;
+}
 function tk_page_settings() {
-	tk_assets();
+tk_assets();
+wp_enqueue_media();
 	if ( $_SERVER['REQUEST_METHOD'] === 'POST' && tk_ok() && isset( $_POST['tk_save_settings'] ) ) {
 		update_option( 'tk_settings', array(
 			'phone'     => sanitize_text_field( $_POST['phone'] ),
@@ -258,7 +271,8 @@ function tk_page_settings() {
 'tk_toggle_color' => sanitize_text_field( isset( $_POST['tk_toggle_color'] ) ? $_POST['tk_toggle_color'] : '' ),
 			'tpl_title' => sanitize_text_field( $_POST['tpl_title'] ),
 			'tpl_desc'  => wp_kses_post( $_POST['tpl_desc'] ),
-		) );
+'extra_phones' => tk_sanitize_extra_phones(),
+) );
 		echo '<div class="notice notice-success"><p>تنظیمات ذخیره شد ✔</p></div>';
 	}
 	$set = wp_parse_args( get_option( 'tk_settings', array() ), array(
@@ -271,8 +285,57 @@ function tk_page_settings() {
 	<h1>تنظیمات تسمه کارون</h1>
 	<form method="post"><?php wp_nonce_field( 'tk_act', 'tk_nonce' ); ?>
 	<table class="form-table">
-	<tr><th>شماره تلفن «برای خرید تماس بگیرید»</th><td><input type="text" name="phone" value="<?php echo esc_attr( $set['phone'] ); ?>" style="direction:ltr"></td></tr>
-	<tr><th>آدرس لوگو (URL اختیاری)</th><td><input type="text" name="tk_logo_url" value="<?php echo esc_attr( isset( $set['tk_logo_url'] ) ? $set['tk_logo_url'] : '' ); ?>" dir="ltr" style="width:450px"></td></tr>
+	<tr><th>شماره تلفن «برای خرید تماس بگیرید»</th><td>
+<input type="text" name="phone" value="<?php echo esc_attr( $set['phone'] ); ?>" style="direction:ltr" placeholder="0999...">
+<small>شمارهٔ اصلی — همیشه همه‌جا (نمایش خوانا: <?php echo esc_html( tk_pretty_phone( $set['phone'] ) ); ?>)</small>
+<div id="tk-extra-phones" style="margin-top:10px;display:grid;gap:8px">
+<?php $extras = isset( $set['extra_phones'] ) && is_array( $set['extra_phones'] ) ? $set['extra_phones'] : array();
+foreach ( $extras as $i => $ep ) : ?>
+<div class="tk-xp-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<input type="text" name="extra_phones[<?php echo (int) $i; ?>][num]" value="<?php echo esc_attr( $ep['num'] ); ?>" dir="ltr" style="width:160px" placeholder="021...">
+<select name="extra_phones[<?php echo (int) $i; ?>][scope]" style="width:170px">
+<option value="all" <?php selected( $ep['scope'], 'all' ); ?>>همه‌جا</option>
+<option value="shop" <?php selected( $ep['scope'], 'shop' ); ?>>فروشگاه و صفحهٔ کالا</option>
+<option value="invoice" <?php selected( $ep['scope'], 'invoice' ); ?>>فاکتور و پیش‌فاکتور</option>
+</select>
+<button type="button" class="button tk-xp-del">✕</button>
+</div>
+<?php endforeach; ?>
+</div>
+<button type="button" class="button" id="tk-xp-add" style="margin-top:8px">+ افزودن شماره</button>
+<script>
+(function(){
+var wrap=document.getElementById('tk-extra-phones'), add=document.getElementById('tk-xp-add'), idx=wrap.children.length;
+add.addEventListener('click',function(){
+var i=idx++, d=document.createElement('div');
+d.className='tk-xp-row'; d.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+d.innerHTML='<input type="text" name="extra_phones['+i+'][num]" dir="ltr" style="width:160px" placeholder="021...">'
++'<select name="extra_phones['+i+'][scope]" style="width:170px"><option value="all">همه‌جا</option><option value="shop">فروشگاه و صفحهٔ کالا</option><option value="invoice">فاکتور و پیش‌فاکتور</option></select>'
++'<button type="button" class="button tk-xp-del">✕</button>';
+wrap.appendChild(d);
+});
+wrap.addEventListener('click',function(e){ var b=e.target.closest('.tk-xp-del'); if(b){ b.closest('.tk-xp-row').remove(); } });
+})();
+</script>
+</td></tr>
+	<tr><th>لوگو (اختیاری)</th><td>
+<input type="hidden" id="tk-logo-url" name="tk_logo_url" value="<?php echo esc_attr( isset( $set['tk_logo_url'] ) ? $set['tk_logo_url'] : '' ); ?>">
+<button type="button" class="button" id="tk-logo-btn">انتخاب از کتابخانهٔ رسانه</button>
+<button type="button" class="button" id="tk-logo-clear">حذف</button>
+<span id="tk-logo-prev" style="margin-right:8px"><?php $lu = isset( $set['tk_logo_url'] ) ? $set['tk_logo_url'] : ''; if ( $lu ) { echo '<img src="' . esc_url( $lu ) . '" style="max-height:40px;vertical-align:middle;border-radius:6px">'; } ?></span>
+<script>
+(function(){
+var btn=document.getElementById('tk-logo-btn'), clr=document.getElementById('tk-logo-clear'), inp=document.getElementById('tk-logo-url'), prev=document.getElementById('tk-logo-prev'), m;
+btn.addEventListener('click',function(e){
+e.preventDefault();
+if(!m){ m=wp.media({multiple:false,library:{type:'image'}});
+m.on('select',function(){ var u=m.state().get('selection').first().toJSON().url; inp.value=u; prev.innerHTML='<img src="'+u+'" style="max-height:40px;vertical-align:middle;border-radius:6px">'; }); }
+m.open();
+});
+clr.addEventListener('click',function(){ inp.value=''; prev.innerHTML=''; });
+})();
+</script>
+</td></tr>
 	<tr><th>واحد پول</th><td><input type="text" name="currency" value="<?php echo esc_attr( $set['currency'] ); ?>"></td></tr>
 	<tr><th>قیمت روی کالاها</th><td>
 <label class="tk-sw"><input type="checkbox" name="prices_toman" value="1" <?php checked( isset( $set['prices_toman'] ) ? (int) $set['prices_toman'] : 1 ); ?>><span></span></label>

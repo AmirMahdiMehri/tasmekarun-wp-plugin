@@ -83,3 +83,32 @@ function tk_money_display( $rial ) {
 	$rial = (float) $rial;
 	return tk_prices_toman() ? number_format_i18n( round( $rial / 10 ) ) . ' تومان' : number_format_i18n( $rial ) . ' ریال';
 }
+/* ---------- نمایش خوانای شماره: همراه ۴-۳-۴ | ثابت ۳ + جفت‌ها ---------- */
+function tk_pretty_phone( $raw ) {
+	$d = preg_replace( '/\D/', '', (string) $raw );
+	if ( '' === $d ) { return trim( (string) $raw ); }
+	if ( 0 === strpos( $d, '09' ) && 11 === strlen( $d ) ) { return substr( $d, 0, 4 ) . ' ' . substr( $d, 4, 3 ) . ' ' . substr( $d, 7, 4 ); }
+	if ( 0 === strpos( $d, '0' ) && strlen( $d ) >= 8 ) {
+		$head = substr( $d, 0, 3 ); $groups = str_split( substr( $d, 3 ), 2 );
+		if ( count( $groups ) > 1 && 1 === strlen( end( $groups ) ) ) { $last = array_pop( $groups ); $groups[ count( $groups ) - 1 ] .= $last; }
+		return $head . ' ' . implode( ' ', $groups );
+	}
+	return trim( (string) $raw );
+}
+/* ---------- شماره‌ها به تفکیک محل نمایش ---------- */
+function tk_phones_for( $where ) {
+	$set = get_option( 'tk_settings', array() );
+	$out = array();
+	$main = isset( $set['phone'] ) ? trim( (string) $set['phone'] ) : '';
+	if ( '' !== $main ) { $out[] = $main; }
+	foreach ( ( isset( $set['extra_phones'] ) && is_array( $set['extra_phones'] ) ? $set['extra_phones'] : array() ) as $ep ) {
+		$num = isset( $ep['num'] ) ? trim( (string) $ep['num'] ) : '';
+		if ( '' === $num ) { continue; }
+		$sc = isset( $ep['scope'] ) ? $ep['scope'] : 'all';
+		if ( 'all' === $sc || $sc === $where ) { $out[] = $num; }
+	}
+	return array_values( array_unique( $out ) );
+}
+function tk_phones_str( $where, $sep = '  |  ' ) {
+	return implode( $sep, array_map( 'tk_pretty_phone', tk_phones_for( $where ) ) );
+}

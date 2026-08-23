@@ -78,8 +78,10 @@ if ( 'cats' === $type ) {
 	$stock = TK_Engine::in_stock( $brand->id, (int) $sec->id, $size );
 	$bs = TK_Engine::brand_series( $brand->id, (int) $sec->id );
 	$img = TK_Engine::series_image_url( $brand->id, (int) $sec->id );
-	$set = get_option( 'tk_settings', array() );
-	$phone = isset( $set['phone'] ) ? $set['phone'] : '';
+	$set    = get_option( 'tk_settings', array() );
+$phones = function_exists( 'tk_phones_for' ) ? tk_phones_for( 'shop' ) : array();
+$phone  = $phones ? $phones[0] : ( isset( $set['phone'] ) ? $set['phone'] : '' );
+$phones_show = function_exists( 'tk_phones_str' ) ? tk_phones_str( 'shop' ) : tk_pretty_phone( $phone );
 	$sku = ( $ribs ? $ribs . $sec->slug : $sec->slug ) . $size;
 
 	echo '<h1>تسمه ' . esc_html( $sku ) . ' برند ' . esc_html( $brand->name_fa ) . '</h1>';
@@ -104,7 +106,7 @@ if ( 'cats' === $type ) {
 			echo '<input type="hidden" name="tk_section" value="' . esc_attr( $sec->id ) . '">';
 			echo '<button type="submit" class="tk-cta">افزودن به سبد خرید</button></form>';
 		} else {
-			echo '<a class="tk-cta" href="tel:' . esc_attr( $phone ) . '">' . ( $stock ? 'موجود — تماس برای خرید' : 'برای خرید تماس بگیرید' ) . ': ' . esc_html( $phone ) . '</a>';
+			echo '<a class="tk-cta" href="tel:' . esc_attr( $phone ) . '">' . ( $stock ? 'موجود — تماس برای خرید' : 'برای خرید تماس بگیرید' ) . ': ' . esc_html( $phones_show ) . '</a>';
 		}
 		echo '</div></div>';
 		echo '<p style="margin-top:18px">' . esc_html( TK_Engine::description( $brand->name_fa, $sec, $bs ) ) . '</p>';

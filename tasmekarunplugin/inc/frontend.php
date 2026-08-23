@@ -18,8 +18,10 @@ function tk_render_card( $atts ) {
 	$sec   = TK_Engine::section_by_slug( $parsed['section'] );
 	$price = TK_Engine::price( $b->id, $parsed );
 	$stock = $sec ? TK_Engine::in_stock( $b->id, (int) $sec->id, $parsed['size'] ) : false;
-	$set   = get_option( 'tk_settings', array() );
-	$phone = isset( $set['phone'] ) ? $set['phone'] : '';
+	$set    = get_option( 'tk_settings', array() );
+$phones = function_exists( 'tk_phones_for' ) ? tk_phones_for( 'shop' ) : array();
+$phone  = $phones ? $phones[0] : ( isset( $set['phone'] ) ? $set['phone'] : '' );
+$phones_show = function_exists( 'tk_phones_str' ) ? tk_phones_str( 'shop' ) : tk_pretty_phone( $phone );
 
 	ob_start(); ?>
 	<div class="tk-card" dir="rtl" style="border:1px solid #ccc;padding:16px;margin:10px 0;max-width:340px;font-family:inherit">
@@ -35,7 +37,7 @@ $base_id = tk_woo_ensure_base_product( (int) $b->id, (int) $sec->id ); ?>
 <button type="submit" class="tk-add" style="width:100%;padding:10px;cursor:pointer">افزودن به سبد خرید</button>
 </form>
 <?php else : ?>
-			<a class="tk-call" style="display:block;text-align:center;padding:10px;background:#0e3a40;color:#fff;text-decoration:none" href="tel:<?php echo esc_attr( $phone ); ?>">برای خرید تماس بگیرید: <?php echo esc_html( $phone ); ?></a>
+			<a class="tk-call" style="display:block;text-align:center;padding:10px;background:#0e3a40;color:#fff;text-decoration:none" href="tel:<?php echo esc_attr( $phone ); ?>">برای خرید تماس بگیرید: <?php echo esc_html( $phones_show ); ?></a>
 		<?php endif; ?>
 	</div>
 	<?php return ob_get_clean();
