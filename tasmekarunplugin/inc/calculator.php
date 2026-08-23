@@ -286,7 +286,8 @@ $meta = wp_json_encode( array(
          <label>لینک لوگو (اختیاری): <input id="tk-c-logo" dir="ltr" style="width:100%" placeholder="https://.../logo.png | .svg | .jpg | .jpeg | .webp | .avif"></label><span id="tk-c-logo-warn" style="display:block;color:#b32d2e;font-size:12px"></span><br><br>
          <label>نام سایت (اختیاری): <input id="tk-c-site" dir="ltr" style="width:100%"></label><br><br>
          <label>نام فروشگاه / فروشنده (اجباری): <input id="tk-c-seller" style="width:100%"></label><br><br>
-         <label>شماره تماس (اختیاری): <input id="tk-c-phone" dir="ltr" style="width:100%" placeholder="0912..."></label>
+         <label>شماره تماس (اختیاری): <input id="tk-c-phone" dir="ltr" style="width:100%" placeholder="0912..."></label><br><br>
+<label>آدرس (اختیاری): <input id="tk-c-addr" style="width:100%" placeholder="آدرس شما برای نمایش در فاکتور"></label>
      </div>
      <div style="flex:1;min-width:240px">
          <label>نام خریدار (اختیاری): <input id="tk-c-buyer" style="width:100%"></label><br><br>
@@ -330,7 +331,7 @@ $meta = wp_json_encode( array(
 		var pencilWrap = $('tk-pf-pencilwrap'), customPanel = $('tk-pf-custom'), discInp = $('tk-pf-disc');
 		E.attachBrandSuggest(line);
 		E.bindUnitToggle(function(){ renderEditor(); });
-		var state = { rows: [], invNo: '', disc: 0, custom: { on:false, logo:'', site:'', seller:'' }, coefEdit: false, sortOn: true, seq: 0 };
+		var state = { rows: [], invNo: '', disc: 0, custom: { on:false, logo:'', site:'', seller:'', addr:'' }, coefEdit: false, sortOn: true, seq: 0 };
 
 		function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 		function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
@@ -434,14 +435,14 @@ $meta = wp_json_encode( array(
 		});
 		function syncCustom(){
 			state.custom.logo=$('tk-c-logo').value.trim(); state.custom.site=$('tk-c-site').value.trim();
-			state.custom.seller=$('tk-c-seller').value.trim(); state.custom.phone=$('tk-c-phone').value.trim();
+			state.custom.seller=$('tk-c-seller').value.trim(); state.custom.phone=$('tk-c-phone').value.trim(); state.custom.addr=$('tk-c-addr').value.trim();
 			state.custom.buyer=$('tk-c-buyer').value.trim(); state.custom.buyerphone=$('tk-c-buyerphone').value.trim();
 			state.custom.buyeraddr=$('tk-c-buyeraddr').value.trim();
 var jy=$('tk-c-date-y').value.trim()||META.jy, jm=$('tk-c-date-m').value.trim()||META.jm, jd=$('tk-c-date-d').value.trim()||META.jd;
 state.custom.date=jy+'/'+jm+'/'+jd;
 			state.custom.invno=$('tk-c-invno').value.trim();
 		}
-		['tk-c-logo','tk-c-site','tk-c-seller','tk-c-phone','tk-c-buyer','tk-c-buyerphone','tk-c-buyeraddr','tk-c-date-y','tk-c-date-m','tk-c-date-d','tk-c-invno'].forEach(function(id){ $(id).addEventListener('input',syncCustom); });
+		['tk-c-logo','tk-c-site','tk-c-seller','tk-c-phone','tk-c-addr','tk-c-buyer','tk-c-buyerphone','tk-c-buyeraddr','tk-c-date-y','tk-c-date-m','tk-c-date-d','tk-c-invno'].forEach(function(id){ $(id).addEventListener('input',syncCustom); });
 $('tk-c-logo').addEventListener('input',function(){
 var u=$('tk-c-logo').value.trim(); var w=$('tk-c-logo-warn');
 if(!u){ w.textContent=''; return; }
@@ -451,7 +452,7 @@ if(m && ok.indexOf(m[1].toLowerCase())===-1){ w.textContent='فرمت .'+m[1]+' 
 });
 		$('tk-c-preset-make').addEventListener('click',function(){
 			syncCustom();
-			var p={logo:state.custom.logo,site:state.custom.site,seller:state.custom.seller,phone:state.custom.phone};
+			var p={logo:state.custom.logo,site:state.custom.site,seller:state.custom.seller,phone:state.custom.phone,addr:state.custom.addr};
 			var enc='TKP1.'+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_');
 			E.copyText(enc);
             alert('پریست ساخته و در کلیپ‌بورد کپی شد ✔ — آن را نگه دارید و دفعه بعد در «وارد کردن پریست» بگذارید.');
@@ -461,7 +462,7 @@ if(m && ok.indexOf(m[1].toLowerCase())===-1){ w.textContent='فرمت .'+m[1]+' 
 			if(v.indexOf('TKP1.')!==0) return;
 			try{
 				var p=JSON.parse(decodeURIComponent(escape(atob(v.slice(5).replace(/-/g,'+').replace(/_/g,'/')))));
-				$('tk-c-logo').value=p.logo||''; $('tk-c-site').value=p.site||''; $('tk-c-seller').value=p.seller||''; $('tk-c-phone').value=p.phone||'';
+				$('tk-c-logo').value=p.logo||''; $('tk-c-site').value=p.site||''; $('tk-c-seller').value=p.seller||''; $('tk-c-phone').value=p.phone||''; $('tk-c-addr').value=p.addr||'';
 				syncCustom();
 			}catch(e){}
 		});
