@@ -87,13 +87,20 @@ function tk_money_display( $rial ) {
 function tk_pretty_phone( $raw ) {
 	$d = preg_replace( '/\D/', '', (string) $raw );
 	if ( '' === $d ) { return trim( (string) $raw ); }
-	if ( 0 === strpos( $d, '09' ) && 11 === strlen( $d ) ) { return substr( $d, 0, 4 ) . ' ' . substr( $d, 4, 3 ) . ' ' . substr( $d, 7, 4 ); }
-	if ( 0 === strpos( $d, '0' ) && strlen( $d ) >= 8 ) {
+	if ( 0 === strpos( $d, '09' ) && 11 === strlen( $d ) ) {
+		$out = substr( $d, 0, 4 ) . ' ' . substr( $d, 4, 3 ) . ' ' . substr( $d, 7, 4 );
+	} elseif ( 0 === strpos( $d, '0' ) && strlen( $d ) >= 8 ) {
 		$head = substr( $d, 0, 3 ); $groups = str_split( substr( $d, 3 ), 2 );
 		if ( count( $groups ) > 1 && 1 === strlen( end( $groups ) ) ) { $last = array_pop( $groups ); $groups[ count( $groups ) - 1 ] .= $last; }
-		return $head . ' ' . implode( ' ', $groups );
+		$out = $head . ' ' . implode( ' ', $groups );
+	} else {
+		return trim( (string) $raw );
 	}
-	return trim( (string) $raw );
+	return str_replace(
+		array('0','1','2','3','4','5','6','7','8','9'),
+		array('۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'),
+		$out
+	);
 }
 /* ---------- شماره‌ها به تفکیک محل نمایش ---------- */
 function tk_phones_for( $where ) {

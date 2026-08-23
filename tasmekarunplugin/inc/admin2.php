@@ -266,12 +266,14 @@ wp_enqueue_media();
 		update_option( 'tk_settings', array(
 			'phone'     => sanitize_text_field( $_POST['phone'] ),
 			'tk_logo_url' => sanitize_text_field( $_POST['tk_logo_url'] ),
+			'store_address' => sanitize_text_field( isset( $_POST['store_address'] ) ? $_POST['store_address'] : '' ),
 			'currency'  => sanitize_text_field( $_POST['currency'] ),
 'prices_toman' => isset( $_POST['prices_toman'] ) ? 1 : 0,
 'tk_toggle_color' => sanitize_text_field( isset( $_POST['tk_toggle_color'] ) ? $_POST['tk_toggle_color'] : '' ),
 			'tpl_title' => sanitize_text_field( $_POST['tpl_title'] ),
 			'tpl_desc'  => wp_kses_post( $_POST['tpl_desc'] ),
 'extra_phones' => tk_sanitize_extra_phones(),
+'store_address' => sanitize_text_field( isset( $_POST['store_address'] ) ? $_POST['store_address'] : '' ),
 ) );
 		echo '<div class="notice notice-success"><p>تنظیمات ذخیره شد ✔</p></div>';
 	}
@@ -336,6 +338,7 @@ clr.addEventListener('click',function(){ inp.value=''; prev.innerHTML=''; });
 })();
 </script>
 </td></tr>
+<tr><th>آدرس فروشگاه</th><td><input type="text" name="store_address" value="<?php echo esc_attr( isset( $set['store_address'] ) ? $set['store_address'] : '' ); ?>" style="width:100%" placeholder="مثال: تهران، خیابان سعدی جنوبی، پاساژ ایران ، پلاک 513 ، فروشگاه تسمه کارون ..."></td></tr>
 	<tr><th>واحد پول</th><td><input type="text" name="currency" value="<?php echo esc_attr( $set['currency'] ); ?>"></td></tr>
 	<tr><th>قیمت روی کالاها</th><td>
 <label class="tk-sw"><input type="checkbox" name="prices_toman" value="1" <?php checked( isset( $set['prices_toman'] ) ? (int) $set['prices_toman'] : 1 ); ?>><span></span></label>
