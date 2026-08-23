@@ -103,15 +103,14 @@ display:flex;align-items:center;justify-content:space-between;padding:0 18px}
     <div class="factor-info">
       <div><b>شماره فاکتور:</b> <?php echo esc_html( $data['invNo'] ); ?>-</div>
       <div><b>تاریخ صدور:</b> <?php echo esc_html( $date ); ?></div>
-      <div><b>تاریخ سررسید:</b> <?php echo esc_html( $date ); ?></div>
     </div>
   </div>
 
   <div class="parties">
     <div><b>شخص/شرکت:</b> <?php echo esc_html( $store ); ?></div>
-    <div class="left"><b>شخص/شرکت:</b> <?php echo esc_html( $buyer !== '' ? $buyer : '—' ); ?></div>
+    <div class="left"><b>همراه:</b> <?php echo esc_html( $buyerphone ); ?></div>
   </div>
-  <div class="hamrah"><b>همراه:</b> <?php echo esc_html( trim( $buyerphone . ( $buyeraddr ? ' — ' . $buyeraddr : '' ) ) ); ?></div>
+  <div class="hamrah"><b>آدرس:</b> <?php echo esc_html( $buyeraddr ); ?></div>
 
   <div class="table-wrap">
     <table>
