@@ -50,7 +50,7 @@ padding:40px 38px 50px;box-shadow:0 1px 5px rgba(0,0,0,.3);position:relative}
 .logo{text-align:center;width:70px}
 .logo svg{width:57px;height:57px;display:block;margin:0 auto 2px}
 .logo img{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px}
-.logo .name{font-size:15px;font-weight:700;color:#91a5c0}
+.logo .name{font-size:15px;font-weight:700;color:#91a5c0;white-space:nowrap}
 .factor-info{margin-left:126px;font-size:13px;line-height:28px}
 .parties{display:flex;justify-content:space-between;margin-top:62px;font-size:13px}
 .parties .left{margin-left:220px}
