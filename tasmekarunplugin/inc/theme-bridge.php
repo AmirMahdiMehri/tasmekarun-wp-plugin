@@ -96,11 +96,11 @@ function tk_pretty_phone( $raw ) {
 	} else {
 		return trim( (string) $raw );
 	}
-	return str_replace(
+	return "\u{2068}" . str_replace(
 		array('0','1','2','3','4','5','6','7','8','9'),
 		array('۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'),
 		$out
-	);
+	) . "\u{2069}";
 }
 /* ---------- شماره‌ها به تفکیک محل نمایش ---------- */
 function tk_phones_for( $where ) {
