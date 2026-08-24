@@ -18,6 +18,7 @@ $buyer      = isset( $brand['buyer'] ) ? (string) $brand['buyer'] : '';
 $buyerphone = isset( $brand['buyerphone'] ) ? (string) $brand['buyerphone'] : '';
 $buyeraddr  = isset( $brand['buyeraddr'] ) ? (string) $brand['buyeraddr'] : '';
 $t     = isset( $data['totals'] ) ? (array) $data['totals'] : array( 'total' => 0, 'disc' => 0, 'payable' => 0, 'pct' => 0 );
+$rows  = isset( $data['rows'] ) ? (array) $data['rows'] : array();
 $disc_vals = array();
 foreach ( $rows as $r ) { $disc_vals[] = (float) ( isset( $r['disc'] ) ? $r['disc'] : 0 ); }
 $has_any_disc = false; foreach ( $disc_vals as $dv ) { if ( $dv > 0 ) { $has_any_disc = true; break; } }
@@ -121,9 +122,9 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
   <div class="hamrah"><b>آدرس:</b> <?php echo esc_html( $buyeraddr ); ?></div>
 
   <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
+<table>
+<thead>
+<tr>
 <th style="width:4%">#</th>
 <th style="width:<?php echo $show_disc_col ? '30' : '36'; ?>%">شرح اقلام</th>
 <th style="width:10%">تعداد</th>
@@ -132,22 +133,27 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 <?php if ( $show_disc_col ) : ?><th style="width:10%">تخفیف</th><?php endif; ?>
 <th style="width:<?php echo $show_disc_col ? '18' : '20'; ?>%">مبلغ کل</th>
 </tr>
-      </thead>
-      <tbody>
-        <?php $i = 0; foreach ( $rows as $r ) : $i++; ?>
-        <tr>
+</thead>
+<tbody>
+<?php $i = 0; foreach ( $rows as $r ) : $i++; ?>
+<tr>
 <td><?php echo tk_fa_digits( $i ); ?></td>
-<td><?php echo esc_html( trim( $r['sku'] . ' ' . ( ( isset( $r['brand_en'] ) && $r['brand_en'] ) ? $r['brand_en'] : ( $r['brand'] ? $r['brand'] : '' ) ) ) ); ?></td>
+<td><?php
+$desc = $r['sku'];
+$bn = ( isset( $r['brand_en'] ) && $r['brand_en'] ) ? $r['brand_en'] : ( ( isset( $r['brand'] ) && $r['brand'] ) ? $r['brand'] : '' );
+if ( $bn ) { $desc .= ' ' . $bn; }
+echo esc_html( trim( $desc ) );
+?></td>
 <td class="start"><span class="num"><?php echo tk_fa_num( $r['qty'] ); ?></span></td>
 <td class="start"><span class="num"><?php echo ( isset( $r['coef'] ) && null !== $r['coef'] ) ? tk_fa_num( $r['coef'] ) : '—'; ?></span></td>
 <td class="start"><span class="num"><?php echo tk_fa_num( $r['unit'] ); ?></span> <span class="unit">ریال</span></td>
 <?php if ( $show_disc_col ) : ?><td><?php echo $r['disc'] > 0 ? tk_fa_num( $r['disc'] ) . '٪' : '۰'; ?></td><?php endif; ?>
 <td class="start"><span class="num"><?php echo tk_fa_num( $r['net'] ); ?></span> <span class="unit">ریال</span></td>
 </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  </div>
+<?php endforeach; ?>
+</tbody>
+</table>
+</div>
 
   <div class="totals">
     <div class="trow border">

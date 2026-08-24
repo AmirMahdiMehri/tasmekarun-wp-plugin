@@ -338,8 +338,8 @@ $meta = wp_json_encode( array(
 
 		function computeRow(r){
 			var base;
-			if ( r.kind === 'misc' ){ var p=+r.price||0,q=+r.qty||1; base={ok:true,sku:r.name||'—',brand:r.brand||'',brand_en:'',coef:null,unit:p,qty:q,sec:null,size:Infinity}; }
-			else if ( r.kind === 'custom' ){ var pp=E.parseSku(r.model); if(!pp) return {ok:false,msg:'مدل نامشخص'}; var u=E.unitFor(pp.section,pp,+r.coef||0); if(u===null) return {ok:false,msg:'فرمول نامشخص'}; base={ok:true,sku:E.skuOf(pp.section,pp),brand:r.brand||'دلخواه',brand_en:'',coef:+r.coef||0,unit:u,qty:+r.qty||1,sec:pp.section,size:pp.size}; }
+			if ( r.kind === 'misc' ){ var p=+r.price||0,q=+r.qty||1; base={ok:true,sku:r.name||'—',brand:r.brand||'',brand_en:'',coef:null,unit:p,qty:q,sec:null,size:Infinity};
+			else if ( r.kind === 'custom' ){ var pp=E.parseSku(r.model); if(!pp) return {ok:false,msg:'مدل نامشخص'}; var u=E.unitFor(pp.section,pp,+r.coef||0); if(u===null) return {ok:false,msg:'فرمول نامشخص'}; base={ok:true,sku:E.skuOf(pp.section,pp),brand:r.brand||'دلخواه',brand_en:'',coef:+r.coef||0,unit:u,qty:+r.qty||1,sec:pp.section,size:pp.size};
 			else {
 				var p2=E.parseSku(r.model); if(!p2) return {ok:false,msg:'مدل نامشخص'};
 				var sb2=E.splitBrand(r.brand||defBrand.value);
@@ -470,7 +470,7 @@ if(m && ok.indexOf(m[1].toLowerCase())===-1){ w.textContent='فرمت .'+m[1]+' 
 		$('tk-pf-view').addEventListener('click',function(){
 			var t=totals();
 			var payload={ invNo: (state.custom.invno) || state.invNo || ('TK-'+Date.now().toString().slice(-6)), totals:t, custom:state.custom, meta:META,
-				rows: state.rows.map(function(r){ var cr=computeRow(r); return { sku:cr.sku||'—', brand:cr.brand||'', brand_en:cr.brand_en||'', coef:cr.coef!=null?cr.coef:null, unit:cr.unit||0, qty:cr.qty, disc:cr.effDisc||0, net:cr.net||0 }; }) };
+				rows: state.rows.map(function(r){ var cr=computeRow(r); return { sku:cr.sku||'—', brand:cr.brand||'', brand_en:cr.brand_en||'', coef:cr.coef!=null?cr.coef:null, unit:cr.unit||0, qty:cr.qty, disc:cr.effDisc||0, net:cr.net||0 }; })
 			state.invNo=payload.invNo;
 			var enc=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_');
 			window.open(location.origin+'/?tk_inv='+enc,'tkinv','width=1050,height=780');
