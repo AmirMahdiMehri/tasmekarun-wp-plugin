@@ -126,7 +126,7 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 <thead>
 <tr>
 <th style="width:4%">#</th>
-<th style="width:<?php echo $show_disc_col ? '30' : '36'; ?>%">شرح اقلام</th>
+<th style="width:<?php echo $show_disc_col ? '30' : '36'; ?>%">شرح</th>
 <th style="width:10%">تعداد</th>
 <th style="width:10%">ضریب</th>
 <th style="width:<?php echo $show_disc_col ? '18' : '20'; ?>%">مبلغ واحد</th>
@@ -148,7 +148,7 @@ echo esc_html( trim( $desc ) );
 <td class="start"><span class="num"><?php echo ( isset( $r['coef'] ) && null !== $r['coef'] ) ? tk_fa_num( $r['coef'] ) : '—'; ?></span></td>
 <td class="start"><span class="num"><?php echo tk_fa_num( $r['unit'] ); ?></span> <span class="unit">ریال</span></td>
 <?php if ( $show_disc_col ) : ?><td><?php echo $r['disc'] > 0 ? tk_fa_num( $r['disc'] ) . '٪' : '۰'; ?></td><?php endif; ?>
-<td class="start"><span class="num"><?php echo tk_fa_num( $r['net'] ); ?></span> <span class="unit">ریال</span></td>
+<td class="start"><span class="num"><?php echo tk_fa_num( (float) $r['unit'] * (float) $r['qty'] ); ?></span> <span class="unit">ریال</span></td>
 </tr>
 <?php endforeach; ?>
 </tbody>
