@@ -93,11 +93,11 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="tk-logo-2tone">
-<feColorMatrix type="matrix" values="0.18 0.18 0.18 0 0  0.18 0.18 0.18 0 0  0.18 0.18 0.18 0 0  0 0 0 1 0"/>
+<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
 <feComponentTransfer>
-<feFuncR type="discrete" tableValues="0.569 0.929"/>
-<feFuncG type="discrete" tableValues="0.647 0.941"/>
-<feFuncB type="discrete" tableValues="0.753 0.973"/>
+<feFuncR type="discrete" tableValues="0.569 0.569 0.929"/>
+<feFuncG type="discrete" tableValues="0.647 0.647 0.941"/>
+<feFuncB type="discrete" tableValues="0.753 0.753 0.973"/>
 </feComponentTransfer>
 </filter>
 </svg>
@@ -111,7 +111,7 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 
   <div class="header">
     <div class="logo">
-      <?php if ( $logo ) { echo '<img class="logo-tint" src="' . esc_url( $logo ) . '" alt="">'; } elseif ( ! $on ) { ?>
+      <?php if ( $logo ) { echo '<img id="tk-inv-logo" src="' . esc_url( $logo ) . '" alt="">'; } elseif ( ! $on ) { ?>
       <svg viewBox="0 0 48 48">
         <circle cx="24" cy="28" r="11" fill="none" stroke="#91a5c0" stroke-width="5"/>
         <circle cx="24" cy="11" r="4" fill="#91a5c0"/>
@@ -220,6 +220,42 @@ var u=location.href;
 copyText(u);
 if ( navigator.share ) navigator.share({title:document.title,url:u}).catch(function(){});
 });
+})();
+</script>
+<script>
+(function(){
+var img=document.getElementById('tk-inv-logo');
+if(!img){return;}
+var C1=[145,165,192],C2=[237,240,248],done=false;
+function lum(r,g,b){return 0.2126*r+0.7152*g+0.0722*b;}
+function run(){
+if(done){return;}
+try{
+var w=img.naturalWidth,h=img.naturalHeight;
+if(!w||!h){return;}
+var c=document.createElement('canvas');c.width=w;c.height=h;
+var x=c.getContext('2d',{willReadFrequently:true});
+x.drawImage(img,0,0);
+var d=x.getImageData(0,0,w,h),p=d.data,i,a,key,seen={},distinct=0,dark=0,light=0;
+for(i=0;i<p.length;i+=4){a=p[i+3];if(a<10){continue;}
+key=(p[i]>>5)+','+(p[i+1]>>5)+','+(p[i+2]>>5);
+if(!seen[key]){seen[key]=1;distinct++;}
+if(lum(p[i],p[i+1],p[i+2])<128){dark++;}else{light++;}
+}
+var mono=(distinct<=2);
+var darkGetsC1=(dark>=light);
+for(i=0;i<p.length;i+=4){a=p[i+3];if(a<10){continue;}
+var col;
+if(mono){col=C1;}
+else{col=((lum(p[i],p[i+1],p[i+2])<128)===darkGetsC1)?C1:C2;}
+p[i]=col[0];p[i+1]=col[1];p[i+2]=col[2];
+}
+x.putImageData(d,0,0);
+done=true;
+img.src=c.toDataURL('image/png');
+}catch(e){}
+}
+if(img.complete&&img.naturalWidth){run();}else{img.addEventListener('load',run);}
 })();
 </script>
 </body></html>
