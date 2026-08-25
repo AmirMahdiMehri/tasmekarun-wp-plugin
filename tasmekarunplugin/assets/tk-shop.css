@@ -1,7 +1,7 @@
 .tk-shop{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
 .tk-crumbs{font-size:13px;margin-bottom:18px;color:#666}
 .tk-crumbs a{color:#111111;text-decoration:none}
-.tk-shop h1{font-size:26px;margin:0 0 18px}
+ .tk-shop h1{font-size:26px;margin:0 0 18px;color:#111!important}
 .tk-grid{display:flex;flex-wrap:wrap;gap:12px}
 .tk-card{display:flex;flex-direction:column;gap:4px;border:1px solid #ddd;border-radius:8px;padding:14px 16px;min-width:150px;text-decoration:none;color:inherit;background:#fff}
 .tk-card:hover{border-color:#111111;box-shadow:0 2px 8px rgba(0,0,0,.08)}
