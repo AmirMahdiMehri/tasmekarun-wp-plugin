@@ -14,7 +14,7 @@ $rows = $wpdb->get_results( "SELECT b.id, b.name_fa, b.name_en, c.rating, c.note
 ?>
 <details style="border:1px solid #ddd;border-radius:10px;margin-bottom:10px;background:#fff">
 <summary style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;cursor:pointer;list-style:none">
-	<span style="font-weight:800;color:#0e3a40">#<?php echo $rank; ?></span>
+	<span style="font-weight:800;color:#111111">#<?php echo $rank; ?></span>
 	<strong><?php echo esc_html( $b->name_fa ); ?> (<?php echo esc_html( $b->name_en ); ?>)</strong>
 	<span style="color:#f5a623"><?php echo str_repeat( '★', (int) $b->rating ) . str_repeat( '☆', 5 - (int) $b->rating ); ?></span>
 	<?php if ( $b->note ) echo '<small style="color:#666">' . esc_html( $b->note ) . '</small>'; ?>
@@ -43,7 +43,7 @@ $rows = $wpdb->get_results( "SELECT b.id, b.name_fa, b.name_en, c.rating, c.note
 		<input name="rev_name" required placeholder="نام شما" style="padding:10px">
 		<select name="rev_rating" style="padding:10px"><?php for ( $i = 5; $i >= 1; $i-- ) echo '<option value="' . $i . '">' . $i . ' ستاره</option>'; ?></select>
 		<textarea name="rev_message" rows="3" required placeholder="تجربه شما از این برند…" style="padding:10px"></textarea>
-		<button name="tk_review_submit" value="1" style="background:#0e3a40;color:#fff;border:none;border-radius:8px;padding:10px;cursor:pointer;font-weight:700">ارسال دیدگاه</button>
+		<button name="tk_review_submit" value="1" style="background:#111111;color:#fff;border:none;border-radius:8px;padding:10px;cursor:pointer;font-weight:700">ارسال دیدگاه</button>
 	</form>
 </div>
 </details>

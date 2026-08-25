@@ -33,7 +33,7 @@ function tk_theme_primary_color() {
 			if ( is_string( $k ) && false !== strpos( $k, 'primary' ) ) { $best = tk_theme_color_from( $v ); if ( $best ) { break; } }
 		}
 	}
-	$cache = $best ? $best : '#0E3A40';
+	$cache = $best ? $best : '#111111';
 	return $cache;
 }
 /* ---------- رنگ ثانویهٔ قالب (کلید خاموش) ---------- */

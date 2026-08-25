@@ -16,6 +16,6 @@
 </select></label>
 <label>شرکت / فروشگاه (اختیاری)<input name="coop_company" style="width:100%;padding:10px"></label>
 <label>توضیحات (اختیاری)<textarea name="coop_message" rows="4" style="width:100%;padding:10px"></textarea></label>
-<button type="submit" name="tk_coop_submit" value="1" style="background:#0e3a40;color:#fff;padding:12px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:700">ارسال درخواست</button>
+<button type="submit" name="tk_coop_submit" value="1" style="background:#111111;color:#fff;padding:12px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:700">ارسال درخواست</button>
 </form>
 </div>

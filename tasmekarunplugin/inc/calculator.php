@@ -22,14 +22,7 @@ function tk_page_url_by_shortcode( $sc ) {
 	$id = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='publish' AND post_type='page' AND post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( $sc ) . '%' ) );
 	return $id ? get_permalink( $id ) : '';
 }
-function tk_tools_nav() {
-	echo '<nav style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">';
-	foreach ( array( 'tk_calculator' => 'محاسبه‌گر قیمت', 'tk_proforma' => 'پیش‌فاکتور', 'tk_pricelist' => 'لیست قیمت' ) as $sc => $label ) {
-		$u = tk_page_url_by_shortcode( '[' . $sc . ']' );
-		if ( $u ) { echo '<a href="' . esc_url( $u ) . '" style="padding:8px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;text-decoration:none;color:#0e3a40">' . esc_html( $label ) . '</a>'; }
-	}
-	echo '</nav>';
-}
+
 
 function tk_jalali_parts( $ts = null ) {
 	$ts = $ts === null ? time() : $ts;
@@ -87,7 +80,7 @@ function tk_calc_js_core() {
 	.tk-unit-knob{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 	.tk-unit input:checked + .tk-unit-track{background:#2e9e44}
 	.tk-unit input:checked + .tk-unit-track .tk-unit-knob{right:24px}
-	.tk-unit-txt{font-size:13px;font-weight:700;color:#0e3a40}
+	.tk-unit-txt{font-size:13px;font-weight:700;color:#111111}
 	</style>';
 	?>
 	<script>
@@ -206,7 +199,7 @@ function tk_render_calculator() {
 	?>
 	<div class="tk-shop" dir="rtl">
 	<h1>محاسبه‌گر قیمت تسمه</h1>
-	<?php tk_tools_nav(); ?>
+	 
 	<label class="tk-unit"><input type="checkbox" class="tk-unit-toggle"><span class="tk-unit-track"><span class="tk-unit-knob"></span></span><span class="tk-unit-txt">تومان</span></label>
 	<input id="tk-c-line" style="padding:12px;width:100%;max-width:560px"
 		placeholder="مدل+سایز (چسبیده) + برند (اختیاری) + تعداد | Enter = ثبت خط | مثال: a25 تایگر 12">
@@ -260,7 +253,7 @@ $meta = wp_json_encode( array(
 	?>
 	<div class="tk-shop" id="tk-pf" dir="rtl">
 	<h1>پیش‌فاکتور — تسمه کارون</h1>
-	<?php tk_tools_nav(); ?>
+	 
 	<div style="margin-bottom:10px">
 		<label class="tk-unit"><input type="checkbox" class="tk-unit-toggle"><span class="tk-unit-track"><span class="tk-unit-knob"></span></span><span class="tk-unit-txt">تومان</span></label>
 		<label>برند پیشفرض: <input id="tk-pf-brand" list="tk-brands-list" placeholder="مثلاً تایگر (اختیاری)" style="padding:10px;min-width:180px"></label>
@@ -311,11 +304,11 @@ $meta = wp_json_encode( array(
 		<label>درصد تخفیف پیش‌فرض: <input id="tk-pf-disc" type="number" min="0" max="100" value="" placeholder="0" style="width:80px"></label>
 <label class="tk-unit"><input type="checkbox" id="tk-pf-sort" checked><span class="tk-unit-track"><span class="tk-unit-knob"></span></span><span class="tk-unit-txt">مرتب‌سازی خودکار</span></label>
 		<div id="tk-pf-sum" style="margin-top:8px;font-size:15px;line-height:2"></div>
-		<div id="tk-pf-total" style="margin-top:6px;font-size:20px;font-weight:800;color:#0e3a40"></div>
+		<div id="tk-pf-total" style="margin-top:6px;font-size:20px;font-weight:800;color:#111111"></div>
 	</div>
 	</div>
 	<style>
-	.tk-plainbtns button{background:none;border:none;color:#0e3a40;cursor:pointer;padding:6px 10px;font-weight:700;font-size:13px}
+	.tk-plainbtns button{background:none;border:none;color:#111111;cursor:pointer;padding:6px 10px;font-weight:700;font-size:13px}
 	.tk-plainbtns button:hover{text-decoration:underline}
 	#tk-pf-pencilwrap button{background:none;border:none;cursor:pointer;font-weight:800;padding:2px 6px}
 	.tk-discbtn{background:none;border:1px solid #bbb;border-radius:6px;cursor:pointer;padding:2px 8px;font-size:12px}
@@ -535,7 +528,7 @@ function tk_render_pricelist() {
 	?>
 	<div class="tk-shop" dir="rtl">
 	<h1>لیست قیمت به‌روز</h1>
-	<?php tk_tools_nav(); ?>
+	 
 	<label class="tk-unit"><input type="checkbox" class="tk-unit-toggle"><span class="tk-unit-track"><span class="tk-unit-knob"></span></span><span class="tk-unit-txt">تومان</span></label>
 	<input id="tk-pl-search" placeholder="جستجوی برند + سری — مثال: تایگر a" style="padding:10px;min-width:260px;margin-bottom:12px">
 	<div style="max-height:70vh;overflow:auto">

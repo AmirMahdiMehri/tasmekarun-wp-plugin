@@ -23,7 +23,7 @@ function tk_blog_cta( $content ) {
 	if ( ! is_singular( 'post' ) ) return $content;
 	$calc = function_exists( 'tk_page_url_by_shortcode' ) ? tk_page_url_by_shortcode( '[tk_calculator]' ) : '';
 	$guide = function_exists( 'tk_page_url_by_shortcode' ) ? tk_page_url_by_shortcode( '[tk_ai_guide]' ) : '';
-	$a = 'style="background:#0e3a40;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none"';
+	$a = 'style="background:#111111;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none"';
 	$box = '<div style="margin-top:28px;border:1px solid #ddd;border-radius:12px;padding:16px;background:#f7f9f9">';
 	$box .= '<strong>تسمه کارون — مرجع تسمه صنعتی</strong><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">';
 	$box .= '<a href="' . esc_url( home_url( '/shop/' ) ) . '" ' . $a . '>فروشگاه</a>';

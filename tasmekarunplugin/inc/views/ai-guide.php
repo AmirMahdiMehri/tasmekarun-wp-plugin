@@ -9,7 +9,7 @@ $list_u = function_exists( 'tk_page_url_by_shortcode' ) ? tk_page_url_by_shortco
 <p>متن روی تسمه یا مشخصاتش رو وارد کن تا معادلش رو پیدا کنیم.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <input id="tk-ai-q" style="flex:1;min-width:220px;padding:12px" placeholder="مثال: A52 | 8PK1333 | B-1270 Li | یا برند+مدل">
-<button id="tk-ai-go" style="background:#0e3a40;color:#fff;border:none;border-radius:8px;padding:12px 20px;cursor:pointer;font-weight:700">پیدا کن</button>
+<button id="tk-ai-go" style="background:#111111;color:#fff;border:none;border-radius:8px;padding:12px 20px;cursor:pointer;font-weight:700">پیدا کن</button>
 </div>
 <div id="tk-ai-res" style="margin-top:16px"></div>
 <div id="tk-ai-help" style="display:none;margin-top:16px;border:1px dashed #bbb;border-radius:10px;padding:14px;background:#fafafa">
@@ -34,7 +34,7 @@ var TK=<?php echo $data; ?>;
 var E=tkInit(TK);
 var W={'10':'Z','13':'A','17':'B','22':'C','32':'D','38':'E'};
 function links(){ return '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-+( '<?php echo esc_url($calc_u); ?>' ? '<a href="<?php echo esc_url($calc_u); ?>" style="background:#0e3a40;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none">محاسبه قیمت</a>' : '' )
++( '<?php echo esc_url($calc_u); ?>' ? '<a href="<?php echo esc_url($calc_u); ?>" style="background:#111111;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none">محاسبه قیمت</a>' : '' )
 +( '<?php echo esc_url($list_u); ?>' ? '<a href="<?php echo esc_url($list_u); ?>" style="background:#585D61;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none">لیست قیمت</a>' : '' )
 +'</div>'; }
 function go(){

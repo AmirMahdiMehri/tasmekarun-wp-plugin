@@ -37,7 +37,7 @@ $base_id = tk_woo_ensure_base_product( (int) $b->id, (int) $sec->id ); ?>
 <button type="submit" class="tk-add" style="width:100%;padding:10px;cursor:pointer">افزودن به سبد خرید</button>
 </form>
 <?php else : ?>
-			<a class="tk-call" style="display:block;text-align:center;padding:10px;background:#0e3a40;color:#fff;text-decoration:none" href="tel:<?php echo esc_attr( $phone ); ?>">برای خرید تماس بگیرید: <?php echo esc_html( $phones_show ); ?></a>
+			<a class="tk-call" style="display:block;text-align:center;padding:10px;background:#111111;color:#fff;text-decoration:none" href="tel:<?php echo esc_attr( $phone ); ?>">برای خرید تماس بگیرید: <?php echo esc_html( $phones_show ); ?></a>
 		<?php endif; ?>
 	</div>
 	<?php return ob_get_clean();
