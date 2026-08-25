@@ -59,7 +59,7 @@ padding:40px 38px 50px;box-shadow:0 1px 5px rgba(0,0,0,.3);position:relative}
 .header{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px}
 .logo{text-align:center;width:70px}
 .logo svg{width:57px;height:57px;display:block;margin:0 auto 2px}
-.logo img{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px}
+.logo img{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px;filter:url(#tk-logo-2tone)}
 .logo-tint{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px;filter:url(#tk-logo-3tone)}
 .logo .name{font-size:15px;font-weight:700;color:#91a5c0;white-space:nowrap}
 .factor-info{margin-left:126px;font-size:13px;line-height:28px}
@@ -92,12 +92,12 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<filter id="tk-logo-3tone">
-<feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"/>
+<filter id="tk-logo-2tone">
+<feColorMatrix type="matrix" values="0.18 0.18 0.18 0 0  0.18 0.18 0.18 0 0  0.18 0.18 0.18 0 0  0 0 0 1 0"/>
 <feComponentTransfer>
-<feFuncR type="discrete" tableValues="0.569 0.761 1"/>
-<feFuncG type="discrete" tableValues="0.647 0.804 1"/>
-<feFuncB type="discrete" tableValues="0.753 0.867 1"/>
+<feFuncR type="discrete" tableValues="0.569 0.929"/>
+<feFuncG type="discrete" tableValues="0.647 0.941"/>
+<feFuncB type="discrete" tableValues="0.753 0.973"/>
 </feComponentTransfer>
 </filter>
 </svg>
