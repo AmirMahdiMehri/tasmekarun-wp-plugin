@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Tasmekarun Dynamic Belt Engine
  * Description: موتور داینامیک فروشگاه تسمه کارون — کاتالوگ مجازی، قیمت ضریبی، موجودی و مدیای داینامیک
- * Version:     1.3.1
+ * Version:     1.3.2
  * Author:      Tasme Karun
  * Text Domain: tasmekarun
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '1.3.1' );
+define( 'TK_VERSION', '1.3.2' );
 define( 'TK_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL',  plugin_dir_url( __FILE__ ) );
 

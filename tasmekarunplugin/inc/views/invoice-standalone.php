@@ -60,6 +60,7 @@ padding:40px 38px 50px;box-shadow:0 1px 5px rgba(0,0,0,.3);position:relative}
 .logo{text-align:center;width:70px}
 .logo svg{width:57px;height:57px;display:block;margin:0 auto 2px}
 .logo img{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px}
+.logo-tint{width:57px;height:57px;object-fit:contain;display:block;margin:0 auto 2px;filter:url(#tk-logo-3tone)}
 .logo .name{font-size:15px;font-weight:700;color:#91a5c0;white-space:nowrap}
 .factor-info{margin-left:126px;font-size:13px;line-height:28px}
 .parties{display:flex;justify-content:space-between;margin-top:62px;font-size:13px}
@@ -90,6 +91,16 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="tk-logo-3tone">
+<feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"/>
+<feComponentTransfer>
+<feFuncR type="discrete" tableValues="0.569 0.761 1"/>
+<feFuncG type="discrete" tableValues="0.647 0.804 1"/>
+<feFuncB type="discrete" tableValues="0.753 0.867 1"/>
+</feComponentTransfer>
+</filter>
+</svg>
 <div class="tk-bar">
 <div class="bar-right"><button id="btn-a4" class="on">A4</button><button id="btn-a5">A5</button></div>
 <div class="bar-left"><button id="btn-share">اشتراک</button><button id="btn-print">چاپ</button></div>
@@ -100,7 +111,7 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 
   <div class="header">
     <div class="logo">
-      <?php if ( $logo ) { echo '<img src="' . esc_url( $logo ) . '" alt="">'; } elseif ( ! $on ) { ?>
+      <?php if ( $logo ) { echo '<img class="logo-tint" src="' . esc_url( $logo ) . '" alt="">'; } elseif ( ! $on ) { ?>
       <svg viewBox="0 0 48 48">
         <circle cx="24" cy="28" r="11" fill="none" stroke="#91a5c0" stroke-width="5"/>
         <circle cx="24" cy="11" r="4" fill="#91a5c0"/>
