@@ -95,9 +95,9 @@ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padd
 <filter id="tk-logo-2tone">
 <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
 <feComponentTransfer>
-<feFuncR type="discrete" tableValues="0.569 0.569 0.929"/>
-<feFuncG type="discrete" tableValues="0.647 0.647 0.941"/>
-<feFuncB type="discrete" tableValues="0.753 0.753 0.973"/>
+<feFuncR type="discrete" tableValues="0.513 0.513 0.929"/>
+<feFuncG type="discrete" tableValues="0.684 0.684 0.941"/>
+<feFuncB type="discrete" tableValues="0.678 0.678 0.973"/>
 </feComponentTransfer>
 </filter>
 </svg>
